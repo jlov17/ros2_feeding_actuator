@@ -1,0 +1,14 @@
+[Unit]
+Description=Bring up CAN interface for SR pump (CANable2)
+After=dev-can_sr_pump.device
+Requires=dev-can_sr_pump.device
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/bin/sleep 1
+ExecStart=/usr/local/bin/setup-can-sr-pump.sh
+ExecStop=/bin/bash -c "ip link set can0 down; pkill -f 'slcand.*can0' || true"
+
+[Install]
+WantedBy=multi-user.target

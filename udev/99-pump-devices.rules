@@ -1,0 +1,30 @@
+# Pump control device rules
+# Install to /etc/udev/rules.d/99-pump-devices.rules
+# Then run: sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# ── SFA pump: ESP32 via CP2102N UART bridge ──────────────────────────────────
+# Creates stable symlink: /dev/sfa_pump
+SUBSYSTEM=="tty", \
+    ATTRS{idVendor}=="10c4", \
+    ATTRS{idProduct}=="ea60", \
+    ATTRS{serial}=="7090453ad81ced1194e515cebbdd3192", \
+    SYMLINK+="sfa_pump", \
+    MODE="0666"
+
+# ── Teensy (separate device) ─────────────────────────────────────────────────
+# Creates stable symlink: /dev/teensy
+SUBSYSTEM=="tty", \
+    ATTRS{idVendor}=="16c0", \
+    ATTRS{idProduct}=="0483", \
+    ATTRS{serial}=="14720730", \
+    SYMLINK+="teensy", \
+    MODE="0666"
+# Creates stable symlink: /dev/can_sr_pump
+# Also triggers setup-can-sr-pump.sh to bring up the can0 SocketCAN interface
+SUBSYSTEM=="tty", \
+    ATTRS{idVendor}=="16d0", \
+    ATTRS{idProduct}=="117e", \
+    ATTRS{serial}=="2057369E3945", \
+    SYMLINK+="can_sr_pump", \
+    MODE="0666", \
+    RUN+="/usr/local/bin/setup-can-sr-pump.sh"

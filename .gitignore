@@ -1,5 +1,12 @@
-.pio
-.vscode/.browse.c_cpp.db*
-.vscode/c_cpp_properties.json
-.vscode/launch.json
-.vscode/ipch
+# ROS bag binaries (large, not needed in repo)
+*.db3
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Build / install outputs
+build/
+install/
+log/
