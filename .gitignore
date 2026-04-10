@@ -1,3 +1,6 @@
+# Python source package (untracked — kept on disk)
+pump_control/
+
 # ROS bag binaries (large, not needed in repo)
 *.db3
 
@@ -10,3 +13,7 @@ __pycache__/
 build/
 install/
 log/
+
+# Generated plot outputs
+*.png
+*.svg

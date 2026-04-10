@@ -37,10 +37,7 @@ setup(
             'sfa_gui = pump_control.sfa_gui:main',
             'running = pump_control.running:main',
             'running_gui = pump_control.running_gui:main',
-            'tmcm6214_motor_sinusoidal = pump_control.tmcm6214_motor_sinusoidal:main',
-            'tmcm6214_homing_modes = pump_control.tmcm6214_homing_modes:main',
             'sr_inflation = pump_control.sr_inflation:main',
-            'stabilisation_plots = pump_control.stabilisation_plots:main',
         ],
     },
 )
